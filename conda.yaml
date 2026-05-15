@@ -1,21 +1,38 @@
-# For more details on the format and content:
-# https://github.com/robocorp/rcc/blob/master/docs/recipes.md#what-is-in-condayaml
-# Tip: Adding a link to the release notes of the packages helps maintenance and security.
-
-
 channels:
   - conda-forge
 
 dependencies:
   - python=3.10.14
-  - nodejs=25.7.0
   - pip=24.0
+  - nodejs=20
+  - setuptools==69.5.1  # <-- 이 줄을 반드시 추가하세요!
+  - setuptools-scm
+  - numpy<2.0.0
+  - pandas
+  - openpyxl
+  - requests
+  - python-dateutil
+  - pillow=10.3.0
+  - pywin32=306
+  - opencv=4.10.0
+  - lxml
+  - beautifulsoup4
+      
   - pip:
-    - robotframework-browser==19.12.7
-    - robocorp==3.1.1
-    - robocorp-browser==2.4.0
+    - playwright-stealth==1.0.6
+    - undetected-chromedriver>=3.5.0
+    - selenium>=4.10.0
     - rpaframework==31.2.0
+    - robocorp==3.1.1
+    - robocorp-tasks==4.1.1
+    - robocorp-browser==2.4.0
+    - robotframework-browser==19.12.7
+    - robocorp-windows==1.1.1
+    - robocorp-truststore==0.9.1
+    - pyscreeze==0.1.30
+    - pyautogui==0.9.54
+    - pynput==1.7.6
+    - robotframework-screencaplibrary==1.6.0
 
 rccPostInstall:
   - rfbrowser init
-
